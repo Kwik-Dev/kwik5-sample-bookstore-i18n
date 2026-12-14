@@ -1,5 +1,33 @@
 # kwik5-project-template
 
+## This copy is the versioned bookstore sample
+
+`kwik5-sample-bookstore-i18n` is a worked example of the Kwik 5 bookstore with **book versions**: one
+library page and one purchase dialog per language, and one book app per book *and* language —
+`book01en`, `book01jp`, `book02en`, `book02jp` around the `bookTOC` shell. It runs: `kwik run` reaches
+`libraryEn`, the covers and the per-language plates draw, and tapping a cover opens the dialog where
+the version is chosen. `ISSUES.md` tracks what is still wrong with it.
+
+It is deliberately **not** feature-complete against its sibling
+[`kwik5-sample-bookstore`](https://github.com/Kwik-Dev/kwik5-sample-bookstore), which carries the glue
+this one does not. Missing here:
+
+| feature | what is absent |
+| --- | --- |
+| **Library status line** | `libraryEn.psd` / `libraryJP.psd` have no `statusTxt` layer, so `bookstoreStatus.statusLine()` (present, unused) has nothing to fill. |
+| **`booleans()`, `downloadAll()`, `reconcile()`** | not in `App/bookstoreStatus.lua`. Downloads go through the purchase dialog only; there is no "fetch everything paid for", and no repair of the asset record a download leaves behind (which would otherwise read as `update` for ever). |
+| **Table view** | no `table.lua` page model, no `components/table/*` adapter, no `assets/images/table/*` plates. |
+| **Cut scene** | no `cutscene.lua`, no `components/cutscene/*`, no `page_custscene.psd` — and no `App/bookstoreNav.lua`, so a book is only ever opened by the store's own `changeThisMug` path. |
+| **Library filter** (All / Downloaded / Not purchased) | no filter bar in either library PSD and no `App/bookstoreFilter.lua`. The store's own `filter` argument is carried but never read (see the sibling's docs). |
+| **Scroll view** | no `App/bookstoreScroll.lua`; with four covers the grid fits, so nothing scrolls. |
+| **Editor window** | no `Scripts/editor_skin.py`, so it opens in whichever Kwik skin is selected — and the mislabelled ones crop a 480×320 page. |
+| **Plate tooling** | no `Scripts/cut_plates.py` (PSD build → `assets/images/<page>/` at @1x/@2x/@4x) and no `Scripts/library_filter_layers.py`. |
+| **Architecture notes** | no `docs/BOOKSTORE.md` (which half of the store is project source and which is plugin bytecode); `ISSUES.md` covers the defects instead. |
+
+The single-language sample also carries the step-by-step for all of the above, in the manual's
+[Bookstore](https://kwiksher.com/cloud/advanced/bookstore/) section.
+
+
 
 - Step 1: Install the Kwik exporter
 - Step 2: Set up the Kwik exporter with your project folder
