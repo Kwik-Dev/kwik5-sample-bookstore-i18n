@@ -1,7 +1,7 @@
 local env = require("env")
-env.book   = "book"
-env.page = "landscape"
-env.lang   = ""
+env.book   = "bookTOC"
+env.page = "libraryEn"
+env.lang   = "en"   -- drives LIBRARY_PAGES/DIALOG_PAGES and the dialog text
 --
 env.restore = false
 --
@@ -19,8 +19,10 @@ if env.mode == "development" or env.mode == "debug" then
     position = {x = 0, y = 0},
     gotoLastBook = false,
     unitTest = false,
-    httpServer = false,
-    scale      = 1,
+    httpServer = true,
+    -- the pages compose into 1920x1280 PSD pixels, i.e. 480x320 content; the editor
+    -- window is 960x640, so the scene group is scaled 2x (as in kwik5-sample-bookstore)
+    scale      = 2,
     showPageName = true,
     turnOffNativeVideo = true
   }
